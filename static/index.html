@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Emotion Detection</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎭 Face Emotion Detection</h1>
+            <p>Upload an image or capture from your webcam to detect emotions in real-time</p>
+        </header>
+
+        <div class="upload-section">
+            <div class="upload-buttons">
+                <label for="fileInput" class="btn btn-primary">
+                    📁 Upload Image
+                    <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                </label>
+                <button id="webcamBtn" class="btn btn-secondary">📷 Use Webcam</button>
+            </div>
+
+            <div id="webcamSection" class="webcam-section" style="display: none;">
+                <video id="webcam" autoplay playsinline></video>
+                <div class="webcam-controls">
+                    <button id="captureBtn" class="btn btn-primary">📸 Capture Photo</button>
+                    <button id="stopWebcamBtn" class="btn btn-secondary">Stop Camera</button>
+                </div>
+                <canvas id="canvas" style="display: none;"></canvas>
+            </div>
+        </div>
+
+        <div id="loadingSection" class="loading-section" style="display: none;">
+            <div class="spinner"></div>
+            <p>Analyzing emotions...</p>
+        </div>
+
+        <div id="resultsSection" class="results-section" style="display: none;">
+            <h2>Detection Results</h2>
+            
+            <div class="image-container">
+                <img id="resultImage" alt="Analyzed image">
+            </div>
+
+            <div id="facesInfo" class="faces-info"></div>
+
+            <div id="emotionDetails" class="emotion-details"></div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
