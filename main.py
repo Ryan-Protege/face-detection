@@ -53,11 +53,30 @@ async def detect_emotion(file: UploadFile = File(...)):
             raise HTTPException(status_code=400, detail="Invalid image file")
         
         gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-        faces = face_cascade.detectMultiScale(gray, scaleFactor=1.1, minNeighbors=5, minSize=(30, 30))
+        faces = face_cascade.detectMultiScale(
+            gray, 
+            scaleFactor=1.2, 
+            minNeighbors=8, 
+            minSize=(60, 60),
+            flags=cv2.CASCADE_SCALE_IMAGE
+        )
+        
+        if len(faces) == 0:
+            return JSONResponse({
+                "success": True,
+                "faces_detected": 0,
+                "results": [],
+                "message": "No face detected in the image. Please try with a clear frontal face photo.",
+                "annotated_image": None
+            })
+        
+        faces_list = [(x, y, w, h, w*h) for (x, y, w, h) in faces]
+        faces_list.sort(key=lambda f: f[4], reverse=True)
+        x, y, w, h, _ = faces_list[0]
         
         results = []
         
-        for (x, y, w, h) in faces:
+        if True:
             face_roi = gray[y:y+h, x:x+w]
             face_roi = cv2.resize(face_roi, (64, 64))
             face_roi = face_roi.astype('float32') / 255.0

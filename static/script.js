@@ -87,17 +87,30 @@ async function processImage(file) {
 }
 
 function displayResults(data) {
-    resultImage.src = data.annotated_image;
+    if (data.annotated_image) {
+        resultImage.src = data.annotated_image;
+    }
+    
+    if (data.faces_detected === 0) {
+        facesInfo.innerHTML = `
+            <div style="background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%);">
+                No Face Detected
+            </div>
+        `;
+        emotionDetails.innerHTML = `<div class="face-card"><p style="text-align: center; color: #666; font-size: 1.1rem;">
+            ${data.message || 'No faces detected in the image. Please try another image with a clear frontal face.'}
+        </p></div>`;
+        resultsSection.style.display = 'block';
+        return;
+    }
     
     facesInfo.innerHTML = `
-        <div>${data.faces_detected} ${data.faces_detected === 1 ? 'Face' : 'Faces'} Detected</div>
+        <div>Detected Face - Analyzing Primary Emotion</div>
     `;
 
     emotionDetails.innerHTML = '';
 
-    if (data.faces_detected === 0) {
-        emotionDetails.innerHTML = '<div class="face-card"><p style="text-align: center; color: #666;">No faces detected in the image. Please try another image with visible faces.</p></div>';
-    } else {
+    if (true) {
         data.results.forEach((result, index) => {
             const faceCard = document.createElement('div');
             faceCard.className = 'face-card';
@@ -117,7 +130,6 @@ function displayResults(data) {
                 `).join('');
 
             faceCard.innerHTML = `
-                <h3>Face ${index + 1}</h3>
                 <div class="primary-emotion">
                     <div class="emotion-name">${result.emotion}</div>
                     <div class="confidence">${(result.confidence * 100).toFixed(1)}% Confidence</div>
