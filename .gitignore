@@ -1,8 +1,12 @@
-.pythonlibs/
+# Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
 *$py.class
+
+# C extensions
 *.so
+
+# Distribution / packaging
 .Python
 build/
 develop-eggs/
@@ -15,14 +19,50 @@ lib64/
 parts/
 sdist/
 var/
-wheels/
 *.egg-info/
 .installed.cfg
 *.egg
-.env
-.venv
-env/
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Virtual environments
 venv/
+env/
+.venv/
+.env/
+
+# Pyenv
+.python-version
+
+# Editor / OS files
+.vscode/
+.idea/
+*.swp
 .DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints
+
+# TensorFlow / Keras / models and large data
+*.h5
+*.hdf5
+attached_assets/
+models/
+*.tfrecord
+*.pb
+
+# Secrets and env
+.env
+.env.*.local
+secrets.json
+
+# Logs
+logs/
 *.log
-.cache
+
+# Misc
+*.bak
+*.tmp
